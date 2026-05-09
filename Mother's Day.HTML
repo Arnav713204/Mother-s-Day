@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Maa — A Gift Beyond Words</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;0,6..96,700;1,6..96,300;1,6..96,400&family=Syne:wght@300;400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: rgba(255,0,80,0.55);
+  --bg2: rgba(255,0,80,0.35);
+  --pink-hot: #fff;
+  --pink-mid: rgba(255,255,255,0.9);
+  --pink-pale: rgba(255,255,255,0.7);
+  --pink-glow: rgba(255,255,255,0.12);
+  --pink-glow2: rgba(255,255,255,0.06);
+  --gold: #FFE566;
+  --gold2: #FFF5B0;
+  --white: #FFFFFF;
+  --muted: rgba(255,255,255,0.72);
+  --border: rgba(255,255,255,0.28);
+  --border2: rgba(255,229,102,0.35);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: linear-gradient(135deg, #FF0060 0%, #FF4D94 25%, #FF1A6E 50%, #FF6BAE 75%, #FF0080 100%);
+  background-attachment: fixed;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  box-shadow: 0 0 20px #fff, 0 0 40px rgba(255,255,255,0.6);
+}
+.cursor-trail {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.5);
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease, width 0.2s, height 0.2s;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* SCANLINES */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 48px;
+  background: linear-gradient(180deg, rgba(255,0,80,0.6) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pink-mid);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--pink-pale); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 48px 80px;
+  background: transparent;
+}
+
+/* Animated grid background */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 20s linear infinite;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+@keyframes gridDrift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
+/* Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,229,102,0.2) 0%, transparent 70%);
+  bottom: -50px; right: -50px;
+  animation: orbFloat 11s ease-in-out infinite reverse;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbPulse 5s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -40px); }
+}
+@keyframes orbPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); }
+}
+
+/* Floating petals made of code */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,45,122,0.3);
+  animation: particleFall linear infinite;
+}
+
+.hero-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  padding: 8px 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--pink-mid);
+  margin-bottom: 48px;
+  background: rgba(255,45,122,0.05);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+
+.chip-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--pink-hot);
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.hero-headline {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(60px, 11vw, 130px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.6s forwards;
+}
+
+.hero-headline .line1 {
+  display: block;
+  color: var(--white);
+}
+.hero-headline .line2 {
+  display: block;
+  font-style: italic;
+  background: linear-gradient(135deg, #fff 0%, #FFE8F2 40%, #FFE566 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(255,255,255,0.4));
+}
+.hero-headline .line3 {
+  display: block;
+  color: rgba(255,245,248,0.6);
+  font-size: 0.55em;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  font-family: 'Syne', sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+.hero-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 60px;
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.3s forwards;
+}
+
+.btn-primary {
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--pink-hot), #c2006a);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 0 30px rgba(255,45,122,0.4), 0 0 60px rgba(255,45,122,0.1);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--pink-hot), var(--gold2), var(--pink-hot));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: borderSpin 3s linear infinite;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(255,45,122,0.6), 0 0 100px rgba(255,45,122,0.2);
+}
+
+.btn-ghost {
+  padding: 16px 40px;
+  border: 1px solid var(--border);
+  color: var(--pink-pale);
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  cursor: none;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.btn-ghost:hover {
+  background: var(--pink-glow);
+  border-color: rgba(255,45,122,0.5);
+}
+
+/* SCROLL TICKER */
+.ticker {
+  overflow: hidden;
+  background: rgba(150,0,60,0.35);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 14px 0;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  animation: ticker 20s linear infinite;
+}
+
+.ticker-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--pink-mid);
+  padding: 0 48px;
+}
+
+.ticker-sep {
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── STATS SECTION ── */
+.stats-section {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  padding: 48px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #FFE566, transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.stat-card:hover { background: rgba(255,255,255,0.22); }
+.stat-card:hover::after { transform: scaleX(1); }
+
+.stat-number {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 56px;
+  font-weight: 300;
+  font-style: italic;
+  background: linear-gradient(135deg, #fff, #FFE566);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── TRIBUTE SECTION ── */
+.tribute-section {
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(180,0,70,0.25);
+}
+
+.tribute-section::before {
+  content: 'MAA';
+  position: absolute;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 400px;
+  font-weight: 700;
+  font-style: italic;
+  color: rgba(255,45,122,0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tribute-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .tribute-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.tribute-left {
+  position: relative;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.tribute-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 32px;
+  color: #fff;
+}
+
+.tribute-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, #FFE566, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tribute-body {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: rgba(255,200,220,0.6);
+  line-height: 2;
+  font-style: italic;
+  border-left: 2px solid rgba(255,45,122,0.3);
+  padding-left: 24px;
+  margin-bottom: 40px;
+}
+
+.tribute-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.virtue-card {
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 32px 24px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: border-color 0.3s, transform 0.3s;
+  animation: revealCard 0.6s ease both;
+}
+
+.virtue-card:nth-child(1) { animation-delay: 0.1s; }
+.virtue-card:nth-child(2) { animation-delay: 0.2s; }
+.virtue-card:nth-child(3) { animation-delay: 0.3s; }
+.virtue-card:nth-child(4) { animation-delay: 0.4s; }
+
+.virtue-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink-hot), var(--gold2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.virtue-card:hover {
+  border-color: rgba(255,45,122,0.4);
+  transform: translateY(-4px);
+}
+
+.virtue-card:hover::before { transform: scaleX(1); }
+
+.virtue-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(255,45,122,0.5));
+}
+
+.virtue-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+.virtue-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* ── LETTER ── */
+.letter-section {
+  padding: 120px 48px;
+  background: rgba(180,0,70,0.2);
+}
+
+.letter-wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-heading {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.section-heading em {
+  font-style: italic;
+  background: linear-gradient(135deg, #FFE566, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.terminal-letter {
+  background: rgba(80,0,40,0.55);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.25);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.2), inset 0 0 80px rgba(255,255,255,0.03);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,45,122,0.05);
+}
+
+.term-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.term-dot-r { background: #FF5F56; }
+.term-dot-y { background: #FFBD2E; }
+.term-dot-g { background: #27C93F; }
+
+.term-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 12px;
+  letter-spacing: 0.1em;
+}
+
+.terminal-body {
+  padding: 48px 56px;
+}
+
+.t-line {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  line-height: 2;
+  color: rgba(255,200,220,0.75);
+}
+
+.t-line .prompt { color: var(--pink-hot); }
+.t-line .cmd { color: var(--gold2); }
+.t-line .out { color: rgba(255,200,220,0.6); font-style: italic; }
+.t-line .highlight { color: var(--pink-pale); }
+.t-line .gold { color: var(--gold2); }
+
+.t-blank { height: 20px; }
+
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--pink-hot);
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+/* ── GIFTS SECTION ── */
+.gifts-section {
+  padding: 120px 48px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+
+@media (max-width: 900px) {
+  .gifts-grid { grid-template-columns: 1fr; }
+}
+
+.gift-card {
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  position: relative;
+  cursor: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gift-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(255,45,122,0.15), 0 0 0 1px rgba(255,45,122,0.3);
+}
+
+.gift-card-visual {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-card:nth-child(1) .gift-card-visual { background: rgba(255,255,255,0.1); }
+.gift-card:nth-child(2) .gift-card-visual { background: rgba(255,229,102,0.12); }
+.gift-card:nth-child(3) .gift-card-visual { background: rgba(255,255,255,0.08); }
+
+.gift-card-visual .glow-icon {
+  filter: drop-shadow(0 0 20px currentColor);
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.gift-card:nth-child(2) .glow-icon { color: var(--gold); animation-delay: -1s; }
+.gift-card:nth-child(3) .glow-icon { animation-delay: -2s; }
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.gift-card-content {
+  padding: 28px 32px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.gift-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+}
+
+.gift-name {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.gift-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.gift-tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 5px 14px;
+  border: 1px solid rgba(255,45,122,0.3);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink-mid);
+}
+
+/* ── FINAL MESSAGE ── */
+.finale {
+  padding: 160px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.finale::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,45,122,0.08);
+  animation: ringPulse 4s ease-in-out infinite;
+}
+
+.finale::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,106,0.08);
+  animation: ringPulse 4s ease-in-out 2s infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%,-50%) scale(1.05); }
+}
+
+.finale-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.finale-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+
+.finale-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff 0%, #FFE8F2 40%, #FFE566 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 32px;
+  filter: drop-shadow(0 0 40px rgba(255,255,255,0.3));
+}
+
+.finale-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 60px;
+  line-height: 1.8;
+}
+
+.heart-beat {
+  font-size: 48px;
+  display: block;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,45,122,0.8));
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  56% { transform: scale(1); }
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: rgba(150,0,60,0.3);
+}
+
+.footer-left {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,200,220,0.3);
+  letter-spacing: 0.15em;
+}
+
+.footer-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--pink-mid);
+  letter-spacing: 0.15em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes particleFall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes borderSpin {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* GLITCH on hero title hover */
+.glitch {
+  position: relative;
+}
+.glitch:hover .line2 {
+  animation: glitch 0.3s ease both;
+}
+@keyframes glitch {
+  0% { clip-path: inset(0 0 90% 0); transform: skewX(-10deg); }
+  20% { clip-path: inset(40% 0 40% 0); transform: skewX(5deg); }
+  40% { clip-path: inset(70% 0 10% 0); transform: skewX(-3deg); }
+  60% { clip-path: inset(20% 0 60% 0); transform: skewX(8deg); }
+  80% { clip-path: inset(0% 0 80% 0); transform: skewX(-4deg); }
+  100% { clip-path: none; transform: skewX(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">// MAA.EXE v2025</div>
+  <ul class="nav-links">
+    <li><a href="#tribute">Tribute</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#gifts">Gifts</a></li>
+    <li><a href="#finale">Love</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Floating code particles -->
+  <span class="particle" style="left:5%;animation-duration:12s;animation-delay:0s">♥</span>
+  <span class="particle" style="left:15%;animation-duration:9s;animation-delay:2s">✦</span>
+  <span class="particle" style="left:25%;animation-duration:14s;animation-delay:4s">01</span>
+  <span class="particle" style="left:75%;animation-duration:10s;animation-delay:1s">♥</span>
+  <span class="particle" style="left:85%;animation-duration:11s;animation-delay:3s">✦</span>
+  <span class="particle" style="left:92%;animation-duration:8s;animation-delay:5s">∞</span>
+  <span class="particle" style="left:45%;animation-duration:13s;animation-delay:6s">♡</span>
+  <span class="particle" style="left:60%;animation-duration:15s;animation-delay:0.5s">✧</span>
+
+  <div class="hero-inner glitch">
+    <div class="hero-chip">
+      <span class="chip-dot"></span>
+      SYSTEM ONLINE · MOTHER'S DAY 2025 · LOADING LOVE.EXE
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line1">Happy</span>
+      <span class="line2">Mother's Day</span>
+      <span class="line3">— to the woman who built me from scratch —</span>
+    </h1>
+
+    <p class="hero-sub">// the most powerful force in the universe runs on no code, no servers, just love</p>
+
+    <div class="hero-cta-row">
+      <a href="#tribute" class="btn-primary">Begin Experience</a>
+      <a href="#letter" class="btn-ghost">Read My Letter</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">STRENGTH <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">SACRIFICE <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">LOVE WITHOUT LIMITS <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">WARMTH <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">MY FIRST HOME <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">मेरी माँ <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">INFINITE PATIENCE <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">SUPERWOMAN <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">STRENGTH <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">SACRIFICE <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">LOVE WITHOUT LIMITS <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">WARMTH <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">MY FIRST HOME <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">मेरी माँ <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">INFINITE PATIENCE <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">SUPERWOMAN <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section reveal">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">∞</span>
+      <span class="stat-label">Hugs Given</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">0</span>
+      <span class="stat-label">Times She Gave Up</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">24/7</span>
+      <span class="stat-label">Always Available</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">1</span>
+      <span class="stat-label">Like Her In The World</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRIBUTE -->
+<section class="tribute-section" id="tribute">
+  <div class="tribute-inner">
+    <div class="tribute-left reveal">
+      <div class="section-tag">// TRIBUTE.module</div>
+      <h2 class="tribute-title">She is the <em>algorithm</em> behind everything I am</h2>
+      <p class="tribute-body">
+        No language has the words. No code has the logic. No machine has the intelligence to quantify what a mother does — silently, ceaselessly, without expecting a single byte of gratitude in return.
+      </p>
+      <p class="tribute-body">
+        She debugged my failures before I knew they were failures. She patched my wounds before I knew I was broken. She ran on the lowest power and still lit the whole house.
+      </p>
+    </div>
+    <div class="tribute-right reveal">
+      <div class="virtue-card">
+        <span class="virtue-icon">🌸</span>
+        <div class="virtue-name">Grace</div>
+        <div class="virtue-desc">handles every storm with a calm that defies physics</div>
+      </div>
+      <div class="virtue-card">
+        <span class="virtue-icon">⚡</span>
+        <div class="virtue-name">Strength</div>
+        <div class="virtue-desc">lifts the heaviest things without ever showing the weight</div>
+      </div>
+      <div class="virtue-card">
+        <span class="virtue-icon">🔥</span>
+        <div class="virtue-name">Warmth</div>
+        <div class="virtue-desc">a single glance from her heats the coldest of rooms</div>
+      </div>
+      <div class="virtue-card">
+        <span class="virtue-icon">💎</span>
+        <div class="virtue-name">Rare</div>
+        <div class="virtue-desc">one of one. no duplication. irreplaceable by design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letter">
+  <div class="letter-wrapper">
+    <div class="section-header reveal">
+      <div class="section-tag" style="justify-content:center">// LETTER.exe</div>
+      <h2 class="section-heading">A message <em>from the heart</em></h2>
+    </div>
+
+    <div class="terminal-letter reveal">
+      <div class="terminal-header">
+        <span class="term-dot term-dot-r"></span>
+        <span class="term-dot term-dot-y"></span>
+        <span class="term-dot term-dot-g"></span>
+        <span class="term-title">letter_to_maa.txt — Read Only — With Love</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="out">Dear <span class="highlight">Maa</span>,</span></div>
+        <div class="t-blank"></div>
+        <div class="t-line"><span class="out">There are mornings I still wake up and feel</span></div>
+        <div class="t-line"><span class="out">the warmth of every meal you made before sunrise,</span></div>
+        <div class="t-line"><span class="out">every prayer you whispered when I wasn't listening,</span></div>
+        <div class="t-line"><span class="out">every tear you hid so I wouldn't worry.</span></div>
+        <div class="t-blank"></div>
+        <div class="t-line"><span class="out">You carried the whole weight of our world</span></div>
+        <div class="t-line"><span class="out">and made it look <span class="highlight">effortless</span>.</span></div>
+        <div class="t-line"><span class="out">You turned an empty house into a home</span></div>
+        <div class="t-line"><span class="out">with nothing but <span class="gold">your presence</span>.</span></div>
+        <div class="t-blank"></div>
+        <div class="t-line"><span class="out">I see you now the way I couldn't before —</span></div>
+        <div class="t-line"><span class="out">a woman of extraordinary grace,</span></div>
+        <div class="t-line"><span class="out">who gave everything and called it <span class="highlight">ordinary</span>.</span></div>
+        <div class="t-blank"></div>
+        <div class="t-line"><span class="out">Today and every day — I am so deeply</span></div>
+        <div class="t-line"><span class="out">grateful that of all the people in the world,</span></div>
+        <div class="t-line"><span class="out">I got <span class="gold">you</span> as my mother.</span></div>
+        <div class="t-blank"></div>
+        <div class="t-line"><span class="out">With all my love, always,</span></div>
+        <div class="t-line"><span class="out"><span class="highlight">— Your Child</span> 💗<span class="cursor-blink"></span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section class="gifts-section" id="gifts">
+  <div class="gifts-grid">
+    <div class="gift-card reveal">
+      <div class="gift-card-visual">
+        <span class="glow-icon" style="color:var(--pink-hot)">💐</span>
+      </div>
+      <div class="gift-card-content">
+        <div class="gift-price">₹ 2,499 — LUXURY FLOWERS</div>
+        <div class="gift-name">Forever Rose Box</div>
+        <div class="gift-desc">Preserved roses that bloom for a year — like her love, they never fade.</div>
+        <span class="gift-tag">Timeless</span>
+      </div>
+    </div>
+    <div class="gift-card reveal">
+      <div class="gift-card-visual">
+        <span class="glow-icon" style="color:var(--gold)">✨</span>
+      </div>
+      <div class="gift-card-content">
+        <div class="gift-price">₹ 4,999 — SPA EXPERIENCE</div>
+        <div class="gift-name">Royal Spa Day</div>
+        <div class="gift-desc">A full day of pampering — massage, facial, and peace. She's earned every second.</div>
+        <span class="gift-tag">She Deserves It</span>
+      </div>
+    </div>
+    <div class="gift-card reveal">
+      <div class="gift-card-visual">
+        <span class="glow-icon" style="color:var(--pink-pale)">📿</span>
+      </div>
+      <div class="gift-card-content">
+        <div class="gift-price">₹ 3,999 — FINE JEWELLERY</div>
+        <div class="gift-name">Gold Filigree Pendant</div>
+        <div class="gift-desc">Handcrafted gold, as delicate and strong as she is.</div>
+        <span class="gift-tag">Precious</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" id="finale">
+  <div class="finale-inner reveal">
+    <div class="finale-eyebrow">// end_of_program.exe</div>
+    <h2 class="finale-title">I love you, Maa</h2>
+    <p class="finale-sub">
+      Not just today. Not just on the calendar's command. Every single day — in every room I walk into and every choice I make.
+    </p>
+    <span class="heart-beat">💗</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">© 2025 · Made with 100% pure love · No AI could replace her</div>
+  <div class="footer-right">मेरी माँ को समर्पित ✦</div>
+</footer>
+
+<!-- CREDIT -->
+<div style="background:rgba(100,0,40,0.4);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.15);padding:28px 48px;text-align:center;">
+  <p style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">Created by</p>
+  <p style="font-family:'Bodoni Moda',serif;font-size:28px;font-weight:400;font-style:italic;background:linear-gradient(135deg,#FFE566,#fff,#FFB3CC);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:0.05em;">Arnav Raj</p>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+});
+
+function animateTrail() {
+  tx += (mx - tx) * 0.12;
+  ty += (my - ty) * 0.12;
+  trail.style.transform = `translate(${tx - 18}px, ${ty - 18}px)`;
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+document.querySelectorAll('a, button, .gift-card, .virtue-card, .stat-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(2)';
+    trail.style.width = '60px';
+    trail.style.height = '60px';
+    trail.style.borderColor = 'rgba(255,255,255,0.7)';
+  });
+  el.addEventListener('mouseleave', () => {
+    trail.style.width = '36px';
+    trail.style.height = '36px';
+    trail.style.borderColor = 'rgba(255,255,255,0.5)';
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// Typewriter for terminal (optional enhancement)
+const termLines = document.querySelectorAll('.t-line');
+termLines.forEach((line, i) => {
+  line.style.opacity = '0';
+  line.style.transform = 'translateX(-10px)';
+  line.style.transition = `opacity 0.4s ease ${i * 0.12}s, transform 0.4s ease ${i * 0.12}s`;
+});
+
+const termObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      termLines.forEach(line => {
+        line.style.opacity = '1';
+        line.style.transform = 'translateX(0)';
+      });
+    }
+  });
+}, { threshold: 0.2 });
+
+const termEl = document.querySelector('.terminal-letter');
+if (termEl) termObserver.observe(termEl);
+
+// Stats counter animation
+function animateCounter(el, target, isInfinity, duration = 1500) {
+  if (isInfinity) return;
+  const start = 0;
+  const startTime = performance.now();
+  function update(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (target - start) * ease);
+    el.textContent = current;
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target === 0 ? '0' : target === 1 ? '1' : '24/7';
+  }
+  requestAnimationFrame(update);
+}
+</script>
+</body>
+</html>
